@@ -1,0 +1,76 @@
+[2026-04-18 16:51:11] [INFO] Solana OS Simulator started.
+[2026-04-18 16:51:12] [INFO] Wallet created: A
+[2026-04-18 16:51:12] [INFO] Wallet created: B
+[2026-04-18 16:51:12] [INFO] Queued PID 1
+[2026-04-18 16:51:12] [INFO] Queued PID 2
+[2026-04-18 16:51:12] [INFO] Scheduler started with algorithm PRIORITY
+[2026-04-18 16:51:12] [INFO] Allocating memory for PID 1
+[2026-04-18 16:51:12] [INFO] Executing PID 1 (Priority 5, Time 3)...
+[2026-04-18 16:51:12] [SYNC] LOCK ACQUIRED: Wallet A
+[2026-04-18 16:51:12] [SYNC] LOCK ACQUIRED: Wallet B
+[2026-04-18 16:51:12] [INFO] Transfer success for PID 1: A -> B
+[2026-04-18 16:51:12] [INFO] PID 1 completed successfully.
+[2026-04-18 16:51:12] [INFO] Allocating memory for PID 2
+[2026-04-18 16:51:12] [INFO] Executing PID 2 (Priority 2, Time 2)...
+[2026-04-18 16:51:12] [SYNC] LOCK ACQUIRED: Wallet A
+[2026-04-18 16:51:12] [SYNC] LOCK ACQUIRED: Wallet B
+[2026-04-18 16:51:12] [INFO] Transfer success for PID 2: A -> B
+[2026-04-18 16:51:12] [INFO] PID 2 completed successfully.
+[2026-04-18 16:51:12] [INFO] Simulator terminated by user.
+[2026-04-18 16:51:49] [INFO] Solana OS Simulator started.
+[2026-04-18 16:51:49] [INFO] Wallet created: A
+[2026-04-18 16:51:49] [INFO] Wallet created: B
+[2026-04-18 16:51:49] [INFO] Queued PID 1
+[2026-04-18 16:51:49] [INFO] Queued PID 2
+[2026-04-18 16:51:49] [INFO] Queued PID 3
+[2026-04-18 16:51:49] [INFO] Scheduler started with algorithm PRIORITY
+[2026-04-18 16:51:49] [INFO] Allocating memory for PID 2
+[2026-04-18 16:51:49] [INFO] Executing PID 2 (Priority 9, Time 1)...
+[2026-04-18 16:51:49] [SYNC] LOCK ACQUIRED: Wallet A
+[2026-04-18 16:51:49] [SYNC] LOCK ACQUIRED: Wallet B
+[2026-04-18 16:51:49] [INFO] Transfer success for PID 2: A -> B
+[2026-04-18 16:51:49] [INFO] PID 2 completed successfully.
+[2026-04-18 16:51:49] [INFO] Allocating memory for PID 1
+[2026-04-18 16:51:49] [INFO] Executing PID 1 (Priority 5, Time 3)...
+[2026-04-18 16:51:50] [SYNC] LOCK ACQUIRED: Wallet A
+[2026-04-18 16:51:50] [SYNC] LOCK ACQUIRED: Wallet B
+[2026-04-18 16:51:50] [ERROR] Insufficient balance in wallet A.
+[2026-04-18 16:51:50] [ERROR] PID 1 finished with failure.
+[2026-04-18 16:51:50] [INFO] Allocating memory for PID 3
+[2026-04-18 16:51:50] [INFO] Executing PID 3 (Priority 2, Time 2)...
+[2026-04-18 16:51:50] [SYNC] LOCK ACQUIRED: Wallet A
+[2026-04-18 16:51:50] [SYNC] LOCK ACQUIRED: Wallet B
+[2026-04-18 16:51:50] [INFO] Transfer success for PID 3: A -> B
+[2026-04-18 16:51:50] [INFO] PID 3 completed successfully.
+[2026-04-18 16:51:50] [INFO] Simulator terminated by user.
+[2026-04-18 17:03:41] [INFO] Solana OS Simulator started.
+[2026-04-18 17:04:00] [INFO] Wallet created: A
+[2026-04-18 17:04:00] [INFO] Wallet created: B
+[2026-04-18 17:04:00] [INFO] Queued PID 1
+[2026-04-18 17:04:00] [INFO] Queued PID 2
+[2026-04-18 17:04:03] [INFO] Scheduler started with algorithm PRIORITY
+[2026-04-18 17:04:03] [INFO] Allocating memory for PID 1
+[2026-04-18 17:04:03] [INFO] Executing PID 1 (Priority 5, Time 3)...
+[2026-04-18 17:04:04] [SYNC] LOCK ACQUIRED: Wallet A
+[2026-04-18 17:04:04] [SYNC[2026-04-19 15:59:53] [INFO] Solana OS Simulator started.
+[2026-04-19 15:59:53] [WALLET] Imported wallet A with public key 0DF11F22BF1423DC0DF12022BF14258F0DF12122BF1427420DF12222BF1428F5
+[2026-04-19 15:59:53] [KEYGEN] Recovered simulated keys from mnemonic for wallet A
+[2026-04-19 15:59:53] [WALLET] Imported wallet B with public key 4B8D285944DD1DAC4B8D295944DD1F5F4B8D2A5944DD21124B8D2B5944DD22C5
+[2026-04-19 15:59:53] [KEYGEN] Recovered simulated keys from mnemonic for wallet B
+[2026-04-19 15:59:53] [WARNING] Private key viewed for wallet A
+[2026-04-19 15:59:53] [INFO] Simulator terminated by user.
+[2026-04-19 15:59:58] [INFO] Solana OS Simulator started.
+[2026-04-19 15:59:59] [WALLET] Imported wallet A with public key 0DF11F22BF1423DC0DF12022BF14258F0DF12122BF1427420DF12222BF1428F5
+[2026-04-19 15:59:59] [KEYGEN] Recovered simulated keys from mnemonic for wallet A
+[2026-04-19 15:59:59] [WALLET] Imported wallet B with public key 4B8D285944DD1DAC4B8D295944DD1F5F4B8D2A5944DD21124B8D2B5944DD22C5
+[2026-04-19 15:59:59] [KEYGEN] Recovered simulated keys from mnemonic for wallet B
+[2026-04-19 15:59:59] [INFO] Queued PID 1 from A to B
+[2026-04-19 15:59:59] [INFO] Scheduler started with algorithm PRIORITY
+[2026-04-19 15:59:59] [INFO] Allocating memory for PID 1
+[2026-04-19 15:59:59] [INFO] Executing PID 1 (Priority 7, Time 2)...
+[2026-04-19 15:59:59] [SIGN] PID 1 signed by wallet A with signature 0xE535D447ACC05935E535D347ACC05782
+[2026-04-19 15:59:59] [SYNC] LOCK ACQUIRED: Wallet A
+[2026-04-19 15:59:59] [SYNC] LOCK ACQUIRED: Wallet B
+[2026-04-19 15:59:59] [INFO] Transfer success for PID 1: A -> B
+[2026-04-19 15:59:59] [INFO] PID 1 completed successfully.
+[2026-04-19 15:59:59] [INFO] Simulator terminated by user.
