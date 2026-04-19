@@ -143,7 +143,8 @@ void Scheduler::executeNonPreemptive(
 
         std::ostringstream activity;
         activity << "Executing PID " << process.getPid()
-                 << " (Priority " << process.getPriority()
+                 << " (Priority Fee " << transaction->getPriorityFeeLamports()
+                 << ", Base Gas " << transaction->getBaseGasFeeLamports()
                  << ", Time " << process.getExecutionTime() << ")...";
         std::cout << activity.str();
         logger.log("INFO", activity.str());
@@ -279,6 +280,8 @@ bool Scheduler::executeTransfer(Transaction& transaction, WalletManager& walletM
         transaction.getSenderName(),
         transaction.getReceiverName(),
         transaction.getAmount(),
+        transaction.getBaseGasFeeLamports(),
+        transaction.getPriorityFeeLamports(),
         lockEvents,
         message
     );
@@ -293,7 +296,8 @@ bool Scheduler::executeTransfer(Transaction& transaction, WalletManager& walletM
         logger.log(
             "INFO",
             "Transfer success for PID " + std::to_string(transaction.getProcess().getPid()) +
-                ": " + transaction.getSenderName() + " -> " + transaction.getReceiverName()
+                ": " + transaction.getSenderName() + " -> " + transaction.getReceiverName() +
+                " total debit=" + std::to_string(transaction.getTotalDebit())
         );
         return true;
     }

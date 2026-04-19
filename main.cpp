@@ -38,7 +38,7 @@ void showHelp() {
     std::cout << "  create_wallet <id> <balance>\n";
     std::cout << "  import_wallet \"word1 word2 ... word12\" name=<optional_name> balance=<optional_balance>\n";
     std::cout << "  show_private <wallet_name>\n";
-    std::cout << "  send <wallet_name|public_key> <wallet_name|public_key> <amount> priority=<n> time=<n> memory=<n>\n";
+    std::cout << "  send <wallet_name|public_key> <wallet_name|public_key> <amount> priority_fee=<lamports> time=<n> memory=<n>\n";
     std::cout << "  run scheduler <fcfs|priority|rr>\n";
     std::cout << "  show wallets\n";
     std::cout << "  show transactions\n";
@@ -180,7 +180,7 @@ int main() {
                 if (tokens.size() < 4) {
                     printTagged(
                         "ERROR",
-                        "Usage: send <wallet_name|public_key> <wallet_name|public_key> <amount> priority=<n> time=<n> memory=<n>",
+                        "Usage: send <wallet_name|public_key> <wallet_name|public_key> <amount> priority_fee=<lamports> time=<n> memory=<n>",
                         ansi::RED
                     );
                     continue;
@@ -191,13 +191,18 @@ int main() {
                 const double amount = std::stod(tokens[3]);
 
                 const auto options = parseKeyValueTokens(tokens, 4);
-                int priority = 1;
+                int priorityFeeLamports = 0;
                 int executionTime = 2;
                 int memoryRequired = 64;
 
+                const auto priorityFeeIt = options.find("PRIORITY_FEE");
+                if (priorityFeeIt != options.end()) {
+                    priorityFeeLamports = std::stoi(priorityFeeIt->second);
+                }
+
                 const auto priorityIt = options.find("PRIORITY");
                 if (priorityIt != options.end()) {
-                    priority = std::stoi(priorityIt->second);
+                    priorityFeeLamports = std::stoi(priorityIt->second);
                 }
 
                 const auto timeIt = options.find("TIME");
@@ -208,6 +213,11 @@ int main() {
                 const auto memoryIt = options.find("MEMORY");
                 if (memoryIt != options.end()) {
                     memoryRequired = std::stoi(memoryIt->second);
+                }
+
+                if (priorityFeeLamports < 0) {
+                    printTagged("ERROR", "Priority fee cannot be negative.", ansi::RED);
+                    continue;
                 }
 
                 const auto senderWallet = walletManager.resolveWallet(senderIdentifier);
@@ -229,7 +239,7 @@ int main() {
                     senderWallet->publicKey,
                     receiverWallet->publicKey,
                     amount,
-                    priority,
+                    priorityFeeLamports,
                     executionTime,
                     memoryRequired
                 );
@@ -237,13 +247,15 @@ int main() {
 
                 printTagged(
                     "QUEUED",
-                    "PID " + std::to_string(nextPid) + " added with priority " + std::to_string(priority) +
-                        " (" + senderWallet->name + " -> " + receiverWallet->name + ")",
+                    "PID " + std::to_string(nextPid) + " added with base gas 5000 and priority fee " +
+                        std::to_string(priorityFeeLamports) + " (" + senderWallet->name + " -> " + receiverWallet->name + ")",
                     ansi::CYAN
                 );
                 logger.log(
                     "INFO",
-                    "Queued PID " + std::to_string(nextPid) + " from " + senderWallet->name + " to " + receiverWallet->name
+                    "Queued PID " + std::to_string(nextPid) + " from " + senderWallet->name + " to " +
+                        receiverWallet->name + " with base gas 5000 and priority fee " +
+                        std::to_string(priorityFeeLamports)
                 );
                 ++nextPid;
                 continue;

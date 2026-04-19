@@ -131,6 +131,8 @@ bool WalletManager::transfer(
     const std::string& sender,
     const std::string& receiver,
     double amount,
+    int baseGasFeeLamports,
+    int priorityFeeLamports,
     std::vector<std::string>& lockEvents,
     std::string& message
 ) {
@@ -141,6 +143,11 @@ bool WalletManager::transfer(
 
     if (amount <= 0.0) {
         message = "Transfer amount must be positive.";
+        return false;
+    }
+
+    if (baseGasFeeLamports < 0 || priorityFeeLamports < 0) {
+        message = "Fee values cannot be negative.";
         return false;
     }
 
@@ -165,18 +172,30 @@ bool WalletManager::transfer(
     second->locked = true;
     lockEvents.push_back("LOCK ACQUIRED: Wallet " + second->name);
 
-    if (senderWallet->balance < amount) {
+    const double totalDebit = amount + static_cast<double>(baseGasFeeLamports + priorityFeeLamports);
+
+    if (senderWallet->balance < totalDebit) {
         second->locked = false;
         first->locked = false;
-        message = "Insufficient balance in wallet " + senderWallet->name + ".";
+        std::ostringstream error;
+        error << "Insufficient balance in wallet " << senderWallet->name
+              << ". Required=" << std::fixed << std::setprecision(2) << totalDebit
+              << " (amount=" << amount
+              << ", gas=" << baseGasFeeLamports
+              << ", priority_fee=" << priorityFeeLamports << ").";
+        message = error.str();
         return false;
     }
 
-    senderWallet->balance -= amount;
+    senderWallet->balance -= totalDebit;
     receiverWallet->balance += amount;
     second->locked = false;
     first->locked = false;
-    message = "Transfer completed successfully.";
+    std::ostringstream success;
+    success << "Transfer completed successfully. Sender charged amount=" << std::fixed << std::setprecision(2) << amount
+            << " + gas=" << baseGasFeeLamports
+            << " + priority_fee=" << priorityFeeLamports << ".";
+    message = success.str();
     return true;
 }
 

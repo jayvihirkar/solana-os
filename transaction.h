@@ -13,6 +13,8 @@ enum class TransactionStatus {
 
 class Transaction {
 public:
+    static constexpr int kStandardGasFeeLamports = 5000;
+
     Transaction();
     Transaction(
         int pid,
@@ -21,7 +23,7 @@ public:
         const std::string& senderPublicKey,
         const std::string& receiverPublicKey,
         double amount,
-        int priority,
+        int priorityFeeLamports,
         int executionTime,
         int memoryRequired
     );
@@ -33,6 +35,9 @@ public:
     const std::string& getSenderPublicKey() const;
     const std::string& getReceiverPublicKey() const;
     double getAmount() const;
+    int getPriorityFeeLamports() const;
+    int getBaseGasFeeLamports() const;
+    double getTotalDebit() const;
     TransactionStatus getStatus() const;
     const std::string& getFailureReason() const;
     const std::string& getSignature() const;

@@ -74,3 +74,26 @@
 [2026-04-19 15:59:59] [INFO] Transfer success for PID 1: A -> B
 [2026-04-19 15:59:59] [INFO] PID 1 completed successfully.
 [2026-04-19 15:59:59] [INFO] Simulator terminated by user.
+[2026-04-19 20:18:25] [INFO] Solana OS Simulator started.
+[2026-04-19 20:18:25] [WALLET] Created wallet A with public key EC2BDCB4E8D3334DCA384BB8DAAF1982F9E2009483B37A914E220695F8900482
+[2026-04-19 20:18:25] [KEYGEN] Generated simulated public/private keys for wallet A
+[2026-04-19 20:18:25] [WALLET] Created wallet B with public key 027D43D9D1B48DBDE378DC87205D7586CA41DB58915F5F00F67183F7D268A116
+[2026-04-19 20:18:25] [KEYGEN] Generated simulated public/private keys for wallet B
+[2026-04-19 20:18:25] [INFO] Queued PID 1 from A to B with base gas 5000 and priority fee 2000
+[2026-04-19 20:18:25] [INFO] Queued PID 2 from A to B with base gas 5000 and priority fee 0
+[2026-04-19 20:18:25] [INFO] Scheduler started with algorithm PRIORITY
+[2026-04-19 20:18:25] [INFO] Allocating memory for PID 1
+[2026-04-19 20:18:25] [INFO] Executing PID 1 (Priority Fee 2000, Base Gas 5000, Time 2)...
+[2026-04-19 20:18:26] [SIGN] PID 1 signed by wallet A with signature 0x5818DED2F8AE25DE5818DFD2F8AE2791
+[2026-04-19 20:18:26] [SYNC] LOCK ACQUIRED: Wallet A
+[2026-04-19 20:18:26] [SYNC] LOCK ACQUIRED: Wallet B
+[2026-04-19 20:18:26] [INFO] Transfer success for PID 1: A -> B total debit=10000.000000
+[2026-04-19 20:18:26] [INFO] PID 1 completed successfully.
+[2026-04-19 20:18:26] [INFO] Allocating memory for PID 2
+[2026-04-19 20:18:26] [INFO] Executing PID 2 (Priority Fee 0, Base Gas 5000, Time 1)...
+[2026-04-19 20:18:26] [SIGN] PID 2 signed by wallet A with signature 0x0D41922F4833FEAB0D41912F4833FCF8
+[2026-04-19 20:18:26] [SYNC] LOCK ACQUIRED: Wallet A
+[2026-04-19 20:18:26] [SYNC] LOCK ACQUIRED: Wallet B
+[2026-04-19 20:18:26] [INFO] Transfer success for PID 2: A -> B total debit=6000.000000
+[2026-04-19 20:18:26] [INFO] PID 2 completed successfully.
+[2026-04-19 20:18:26] [INFO] Simulator terminated by user.

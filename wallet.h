@@ -55,6 +55,8 @@ public:
         const std::string& sender,
         const std::string& receiver,
         double amount,
+        int baseGasFeeLamports,
+        int priorityFeeLamports,
         std::vector<std::string>& lockEvents,
         std::string& message
     );

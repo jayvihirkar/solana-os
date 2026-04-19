@@ -14,11 +14,11 @@ Transaction::Transaction(
     const std::string& senderPublicKey,
     const std::string& receiverPublicKey,
     double amount,
-    int priority,
+    int priorityFeeLamports,
     int executionTime,
     int memoryRequired
 )
-    : process_(pid, priority, executionTime, memoryRequired),
+    : process_(pid, priorityFeeLamports, executionTime, memoryRequired),
       senderName_(senderName),
       receiverName_(receiverName),
       senderPublicKey_(senderPublicKey),
@@ -52,6 +52,18 @@ const std::string& Transaction::getReceiverPublicKey() const {
 
 double Transaction::getAmount() const {
     return amount_;
+}
+
+int Transaction::getPriorityFeeLamports() const {
+    return process_.getPriority();
+}
+
+int Transaction::getBaseGasFeeLamports() const {
+    return kStandardGasFeeLamports;
+}
+
+double Transaction::getTotalDebit() const {
+    return amount_ + static_cast<double>(kStandardGasFeeLamports + getPriorityFeeLamports());
 }
 
 TransactionStatus Transaction::getStatus() const {
@@ -88,7 +100,8 @@ std::string Transaction::buildSigningPayload() const {
             << "|FROM=" << senderPublicKey_
             << "|TO=" << receiverPublicKey_
             << "|AMOUNT=" << std::fixed << std::setprecision(2) << amount_
-            << "|PRIORITY=" << process_.getPriority();
+            << "|BASE_GAS=" << kStandardGasFeeLamports
+            << "|PRIORITY_FEE=" << getPriorityFeeLamports();
     return payload.str();
 }
 
@@ -110,7 +123,9 @@ std::string Transaction::toTableRow() const {
     output << "PID " << process_.getPid()
            << " | " << senderName_ << " -> " << receiverName_
            << " | amount=" << std::fixed << std::setprecision(2) << amount_
-           << " | priority=" << process_.getPriority()
+           << " | gas_fee=" << kStandardGasFeeLamports
+           << " | priority_fee=" << getPriorityFeeLamports()
+           << " | total_debit=" << std::fixed << std::setprecision(2) << getTotalDebit()
            << " | exec=" << process_.getExecutionTime()
             << " | memory=" << process_.getMemoryRequired()
            << " | status=" << statusToString(status_)
