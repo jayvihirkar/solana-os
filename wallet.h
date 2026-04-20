@@ -42,9 +42,11 @@ public:
         std::string& assignedName,
         std::string& message
     );
+    bool updateBalance(const std::string& walletIdentifier, double amount, std::string& message);
     bool walletExists(const std::string& id) const;
     std::shared_ptr<Wallet> resolveWallet(const std::string& identifier) const;
     bool getPrivateKey(const std::string& walletIdentifier, std::string& privateKey, std::string& message) const;
+    double calculateRequiredDebit(double amount, int baseGasFeeLamports, int priorityFeeLamports) const;
     bool signTransaction(
         const std::string& walletIdentifier,
         const std::string& payload,

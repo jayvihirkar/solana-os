@@ -5,7 +5,9 @@
 #include "wallet.h"
 
 #include <exception>
+#include <iomanip>
 #include <iostream>
+#include <sstream>
 #include <string>
 #include <vector>
 
@@ -37,6 +39,7 @@ void showHelp() {
     std::cout << "Commands:\n";
     std::cout << "  create_wallet <id> <balance>\n";
     std::cout << "  import_wallet \"word1 word2 ... word12\" name=<optional_name> balance=<optional_balance>\n";
+    std::cout << "  update_balance <wallet_name|public_key> <amount>\n";
     std::cout << "  show_private <wallet_name>\n";
     std::cout << "  send <wallet_name|public_key> <wallet_name|public_key> <amount> priority_fee=<lamports> time=<n> memory=<n>\n";
     std::cout << "  run scheduler <fcfs|priority|rr>\n";
@@ -176,6 +179,26 @@ int main() {
                 continue;
             }
 
+            if (command == "UPDATE_BALANCE") {
+                if (tokens.size() < 3) {
+                    printTagged("ERROR", "Usage: update_balance <wallet_name|public_key> <amount>", ansi::RED);
+                    continue;
+                }
+
+                const std::string walletIdentifier = tokens[1];
+                const double rechargeAmount = std::stod(tokens[2]);
+                std::string message;
+
+                if (walletManager.updateBalance(walletIdentifier, rechargeAmount, message)) {
+                    printTagged("INFO", message, ansi::GREEN);
+                    logger.log("WALLET", message);
+                } else {
+                    printTagged("ERROR", message, ansi::RED);
+                    logger.log("ERROR", message);
+                }
+                continue;
+            }
+
             if (command == "SEND") {
                 if (tokens.size() < 4) {
                     printTagged(
@@ -229,6 +252,24 @@ int main() {
                         "Both sender and receiver wallets must exist before queuing a transaction.",
                         ansi::RED
                     );
+                    continue;
+                }
+
+                const double requiredDebit = walletManager.calculateRequiredDebit(
+                    amount,
+                    Transaction::kStandardGasFeeLamports,
+                    priorityFeeLamports
+                );
+
+                if (senderWallet->balance < requiredDebit) {
+                    std::ostringstream warning;
+                    warning << "Low balance in wallet " << senderWallet->name
+                            << ". Required=" << std::fixed << std::setprecision(2) << requiredDebit
+                            << ", available=" << senderWallet->balance
+                            << ". Recharge first using: update_balance " << senderWallet->name
+                            << " " << (requiredDebit - senderWallet->balance);
+                    printTagged("WARNING", warning.str(), ansi::YELLOW);
+                    logger.log("WARNING", warning.str());
                     continue;
                 }
 

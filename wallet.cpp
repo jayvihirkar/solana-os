@@ -75,6 +75,28 @@ bool WalletManager::importWallet(
     return registerWallet(wallet, message);
 }
 
+bool WalletManager::updateBalance(const std::string& walletIdentifier, double amount, std::string& message) {
+    if (amount <= 0.0) {
+        message = "Recharge amount must be positive.";
+        return false;
+    }
+
+    const auto wallet = resolveWallet(walletIdentifier);
+    if (!wallet) {
+        message = "Wallet not found.";
+        return false;
+    }
+
+    wallet->balance += amount;
+
+    std::ostringstream output;
+    output << "Balance updated for wallet " << wallet->name
+           << ". Added " << std::fixed << std::setprecision(2) << amount
+           << ". New balance=" << wallet->balance;
+    message = output.str();
+    return true;
+}
+
 bool WalletManager::walletExists(const std::string& id) const {
     return static_cast<bool>(resolveWallet(id));
 }
@@ -107,6 +129,10 @@ bool WalletManager::getPrivateKey(
     privateKey = wallet->privateKey;
     message = "Private key retrieved.";
     return true;
+}
+
+double WalletManager::calculateRequiredDebit(double amount, int baseGasFeeLamports, int priorityFeeLamports) const {
+    return amount + static_cast<double>(baseGasFeeLamports + priorityFeeLamports);
 }
 
 bool WalletManager::signTransaction(
@@ -172,7 +198,7 @@ bool WalletManager::transfer(
     second->locked = true;
     lockEvents.push_back("LOCK ACQUIRED: Wallet " + second->name);
 
-    const double totalDebit = amount + static_cast<double>(baseGasFeeLamports + priorityFeeLamports);
+    const double totalDebit = calculateRequiredDebit(amount, baseGasFeeLamports, priorityFeeLamports);
 
     if (senderWallet->balance < totalDebit) {
         second->locked = false;
@@ -180,9 +206,11 @@ bool WalletManager::transfer(
         std::ostringstream error;
         error << "Insufficient balance in wallet " << senderWallet->name
               << ". Required=" << std::fixed << std::setprecision(2) << totalDebit
+              << ", available=" << senderWallet->balance
               << " (amount=" << amount
               << ", gas=" << baseGasFeeLamports
-              << ", priority_fee=" << priorityFeeLamports << ").";
+              << ", priority_fee=" << priorityFeeLamports << "). "
+              << "Use: update_balance " << senderWallet->name << " <amount>";
         message = error.str();
         return false;
     }
